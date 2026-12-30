@@ -4,6 +4,8 @@ export type CheckoutPaymentMode = "FULL" | "FLEXPAY";
 
 export interface CheckoutPayload {
   addressId: string;
+  shippingQuoteId?: string;
+  shippingSelections?: Partial<Record<"AIR" | "SEA", string>>;
   notes?: string;
   paymentProvider?: CheckoutPaymentProvider;
 }
