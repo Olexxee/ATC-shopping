@@ -16,11 +16,14 @@ import {
   useCheckout,
   useCreateFlexPayPlan,
   useInitializeFlexPayPayment,
+  useCreateCustomerShippingQuote,
 } from "../../features/checkout/checkout.mutations";
 
 import { calculateFlexPayPlan } from "../../features/checkout/checkout.flexpay";
 
 import type { Cart } from "../../features/cart/cart.types";
+import { CheckoutShippingOptions } from "../../features/checkout/CheckoutShippingOptions";
+import type { CustomerShippingQuote } from "../../features/checkout/shipping-quote.api";
 
 import CheckoutAddress from "../../components/checkout/CheckoutAddress";
 import CheckoutNotes from "../../components/checkout/CheckoutNotes";
@@ -72,6 +75,7 @@ export default function CheckoutPage() {
   const createFlexPayPlanMutation = useCreateFlexPayPlan();
   const initializeFlexPayPaymentMutation =
     useInitializeFlexPayPayment();
+  const shippingQuoteMutation = useCreateCustomerShippingQuote();
 
   // ============================================================
   // STATE
@@ -95,6 +99,9 @@ export default function CheckoutPage() {
     useState(false);
 
   const [paymentError, setPaymentError] = useState("");
+  const [shippingQuote, setShippingQuote] = useState<CustomerShippingQuote | null>(null);
+  const [shippingSelections, setShippingSelections] = useState<Partial<Record<"AIR" | "SEA", string>>>({});
+  const [shippingQuoteError, setShippingQuoteError] = useState("");
 
   // ============================================================
   // SYNC SERVER CART -> STORE
@@ -148,6 +155,35 @@ export default function CheckoutPage() {
   const selectedAddress = addresses.find(
     (address) => address.id === selectedAddressId,
   );
+
+  useEffect(() => {
+    setShippingQuote(null);
+    setShippingSelections({});
+    setShippingQuoteError("");
+  }, [selectedAddressId]);
+
+  const handleGenerateShippingQuote = () => {
+    if (!selectedAddressId) {
+      setShippingQuoteError("Select a delivery address first.");
+      return;
+    }
+    setShippingQuoteError("");
+    setShippingSelections({});
+    shippingQuoteMutation.mutate(selectedAddressId, {
+      onSuccess: (quote) => setShippingQuote(quote),
+      onError: (error) => {
+        setShippingQuote(null);
+        setShippingQuoteError(error instanceof Error ? error.message : "Unable to calculate shipping options.");
+      },
+    });
+  };
+
+  const quotedShippingCost = shippingQuote
+    ? shippingQuote.localShippingCost + shippingQuote.groups.reduce((total, group) => {
+        const option = group.options.find((item) => item.id === shippingSelections[group.method]);
+        return total + (option?.shippingCost ?? 0);
+      }, 0)
+    : null;
 
   // ============================================================
   // SELECTED FLEXPAY ITEMS
@@ -346,9 +382,24 @@ const flexPaySubtotal = useMemo(() => {
   // ============================================================
 
   const handleFullPayment = () => {
+    if (!shippingQuote) {
+      setPaymentError("Get a shipping quote before placing your order.");
+      return;
+    }
+
+    const incompleteGroup = shippingQuote.groups.find((group) =>
+      group.options.length === 0 || !shippingSelections[group.method],
+    );
+    if (incompleteGroup) {
+      setPaymentError(`Choose an available carrier for the ${incompleteGroup.method} shipment before continuing.`);
+      return;
+    }
+
     checkoutMutation.mutate(
       {
         addressId: selectedAddressId,
+        shippingQuoteId: shippingQuote.id,
+        shippingSelections,
         notes: notes.trim() || undefined,
         paymentProvider: "PAYSTACK",
       },
@@ -580,6 +631,17 @@ const flexPaySubtotal = useMemo(() => {
                 isError={isAddressError}
               />
 
+              <CheckoutShippingOptions
+                quote={shippingQuote}
+                selected={shippingSelections}
+                loading={shippingQuoteMutation.isPending}
+                error={shippingQuoteError}
+                onGenerate={handleGenerateShippingQuote}
+                onSelect={(method, optionId) =>
+                  setShippingSelections((current) => ({ ...current, [method]: optionId }))
+                }
+              />
+
               <CheckoutNotes
                 value={notes}
                 onChange={setNotes}
@@ -620,6 +682,7 @@ const flexPaySubtotal = useMemo(() => {
   flexPaySubtotal={flexPaySubtotal}
   flexPayItemCount={flexPayItemCount}
   canContinueFlexPay={canContinueFlexPay}
+  shippingCost={paymentMode === "FULL" ? quotedShippingCost : null}
 />
             </aside>
           </div>
