@@ -40,13 +40,10 @@ export function useProductDiscovery() {
 
   function clearFilters() {
     const next = new URLSearchParams();
-
     const search = searchParams.get("search");
-
-    if (search) {
-      next.set("search", search);
-    }
-
+    const sort = searchParams.get("sort");
+    if (search) next.set("search", search);
+    if (sort) next.set("sort", sort);
     setSearchParams(next);
   }
 

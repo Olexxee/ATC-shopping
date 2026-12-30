@@ -26,7 +26,7 @@ export function BrandsSection({ brands }: BrandsSectionProps) {
           </div>
 
           <Link
-            to="/products"
+            to="/brands"
             className="flex items-center gap-2 text-sm font-medium text-neutral-700 transition-colors hover:text-neutral-950"
           >
             View all

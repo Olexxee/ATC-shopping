@@ -1,4 +1,6 @@
 import { useMemo } from "react";
+import { Header } from "../../components/header/Header";
+import { Footer } from "../../components/footer/Footer";
 import { ProductEmptyState } from "../../components/product/ProductEmptyState";
 import { ProductGrid } from "../../components/product/ProductGrid";
 import { ProductGridSkeleton } from "../../components/product/ProductGridSkeleton";
@@ -47,13 +49,14 @@ export function ProductsPage() {
 
   return (
     <main className="min-h-screen bg-white">
+      <Header />
       <div className="mx-auto w-full max-w-[1440px] px-6 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
         <ProductListingHeader
           title={pageTitle}
           description={
             state.search
               ? "Explore products matching your search."
-              : "Explore the full Keplex collection."
+              : "Discover products available to shop through ATC."
           }
         />
 
@@ -115,6 +118,7 @@ export function ProductsPage() {
           onLoadMore={() => productsQuery.fetchNextPage()}
         />
       </div>
+      <Footer />
     </main>
   );
 }
