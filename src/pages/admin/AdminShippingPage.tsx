@@ -10,6 +10,7 @@ import { ShippingRulesTable } from "../../features/admin/shipping/components/Shi
 import { ShippingRuleForm } from "../../features/admin/shipping/components/ShippingRuleForm";
 import type { ShippingRule } from "../../features/admin/shipping/shipping.types";
 import { AdminConfirmDialog } from "../../components/admin/AdminConfirmDialog";
+import { ShippingCompaniesPanel } from "../../features/admin/shipping/components/ShippingCompaniesPanel";
 
 
 
@@ -105,6 +106,8 @@ export function AdminShippingPage() {
             </div>
           </div>
         </div>
+
+        <ShippingCompaniesPanel />
 
         {!configuration ? (
           <div className="rounded-xl border border-neutral-200 bg-white p-8">
