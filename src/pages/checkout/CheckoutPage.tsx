@@ -160,7 +160,7 @@ export default function CheckoutPage() {
     setShippingQuote(null);
     setShippingSelections({});
     setShippingQuoteError("");
-  }, [selectedAddressId]);
+  }, [selectedAddressId, cart]);
 
   const handleGenerateShippingQuote = () => {
     if (!selectedAddressId) {
