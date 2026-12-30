@@ -631,16 +631,18 @@ const flexPaySubtotal = useMemo(() => {
                 isError={isAddressError}
               />
 
-              <CheckoutShippingOptions
-                quote={shippingQuote}
-                selected={shippingSelections}
-                loading={shippingQuoteMutation.isPending}
-                error={shippingQuoteError}
-                onGenerate={handleGenerateShippingQuote}
-                onSelect={(method, optionId) =>
-                  setShippingSelections((current) => ({ ...current, [method]: optionId }))
-                }
-              />
+              {paymentMode === "FULL" && (
+                <CheckoutShippingOptions
+                  quote={shippingQuote}
+                  selected={shippingSelections}
+                  loading={shippingQuoteMutation.isPending}
+                  error={shippingQuoteError}
+                  onGenerate={handleGenerateShippingQuote}
+                  onSelect={(method, optionId) =>
+                    setShippingSelections((current) => ({ ...current, [method]: optionId }))
+                  }
+                />
+              )}
 
               <CheckoutNotes
                 value={notes}
