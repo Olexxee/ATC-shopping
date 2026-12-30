@@ -166,7 +166,7 @@ function formatPlatformLabel(platform: string): string {
 export function Footer() {
   const { data: config } = useStorefrontConfig();
 
-  const companyName = config?.companyName?.trim() || "Keplex";
+  const companyName = config?.companyName?.trim() || "ATC Shopping";
 
   const phone = config?.phone?.trim();
   const email = config?.email?.trim();
