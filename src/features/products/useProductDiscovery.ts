@@ -18,16 +18,22 @@ export function useProductDiscovery() {
 
   const params = useMemo(() => listingStateToParams(state), [state]);
 
-  function updateParam(key: string, value?: string) {
+  function updateParams(values: Record<string, string | undefined>) {
     const next = new URLSearchParams(searchParams);
 
-    if (!value) {
-      next.delete(key);
-    } else {
-      next.set(key, value);
-    }
+    Object.entries(values).forEach(([key, value]) => {
+      if (value === undefined || value === "") {
+        next.delete(key);
+      } else {
+        next.set(key, value);
+      }
+    });
 
     setSearchParams(next);
+  }
+
+  function updateParam(key: string, value?: string) {
+    updateParams({ [key]: value });
   }
 
   function setSort(value: ProductSortValue) {
@@ -39,11 +45,17 @@ export function useProductDiscovery() {
   }
 
   function clearFilters() {
-    const next = new URLSearchParams();
-    const search = searchParams.get("search");
-    const sort = searchParams.get("sort");
-    if (search) next.set("search", search);
-    if (sort) next.set("sort", sort);
+    const next = new URLSearchParams(searchParams);
+    [
+      "categoryId",
+      "brandId",
+      "collectionId",
+      "isFeatured",
+      "isNew",
+      "isBestSeller",
+      "minPrice",
+      "maxPrice",
+    ].forEach((key) => next.delete(key));
     setSearchParams(next);
   }
 
@@ -55,6 +67,7 @@ export function useProductDiscovery() {
     setSearch,
 
     updateParam,
+    updateParams,
 
     clearFilters,
   };
