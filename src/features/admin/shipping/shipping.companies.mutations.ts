@@ -38,7 +38,7 @@ export function useCreateShippingCompanyRate() {
 export function useUpdateShippingCompanyRate() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ rateId, companyId, payload }: { rateId: string; companyId: string; payload: { isActive: boolean } }) =>
+    mutationFn: ({ rateId, payload }: { rateId: string; companyId: string; payload: { isActive: boolean } }) =>
       updateShippingCompanyRate(rateId, payload),
     onSuccess: (_data, variables) => client.invalidateQueries({ queryKey: shippingCompanyKeys.rates(variables.companyId) }),
   });
