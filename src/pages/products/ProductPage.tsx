@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Minus, Plus, Truck } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Button } from "../../components/ui/Button";
+import { Header } from "../../components/header/Header";
+import { Footer } from "../../components/footer/Footer";
 import { ProductGrid } from "../../components/product/ProductGrid";
 import { ProductGridSkeleton } from "../../components/product/ProductGridSkeleton";
 import { ReviewStars } from "../../components/review/ReviewStars";
@@ -31,21 +33,23 @@ export function ProductPage() {
   const addCartItemMutation = useAddCartItem();
   const relatedQuery = useRelatedProducts(product?.id ?? "", 4);
 
-  if (productQuery.isLoading) {
-    return <ProductPageSkeleton />;
-  }
-
-  if (productQuery.isError || !product) {
-    return <ProductNotFound />;
-  }
-
   return (
-    <ProductDetail
-      product={product}
-      relatedProducts={relatedQuery.data ?? []}
-      relatedLoading={relatedQuery.isLoading}
-      addCartItemMutation={addCartItemMutation}
-    />
+    <>
+      <Header />
+      {productQuery.isLoading ? (
+        <ProductPageSkeleton />
+      ) : productQuery.isError || !product ? (
+        <ProductNotFound />
+      ) : (
+        <ProductDetail
+          product={product}
+          relatedProducts={relatedQuery.data ?? []}
+          relatedLoading={relatedQuery.isLoading}
+          addCartItemMutation={addCartItemMutation}
+        />
+      )}
+      <Footer />
+    </>
   );
 }
 
