@@ -21,24 +21,21 @@ const shopLinks: FooterLink[] = [
 ];
 
 const informationLinks: FooterLink[] = [
-  { label: "About us", to: "/about" },
-  { label: "Importation", to: "/importation" },
-  { label: "How it works", to: "/how-it-works" },
+  { label: "Shipping", to: "/shipping" },
+  { label: "Source a product", to: "/sourcing" },
+  { label: "Smart shopping", to: "/smart-shopping" },
 ];
 
 const supportLinks: FooterLink[] = [
-  { label: "Contact us", to: "/contact" },
-  { label: "Shipping", to: "/shipping" },
-  { label: "Returns", to: "/returns" },
+  { label: "Orders", to: "/orders" },
+  { label: "My account", to: "/account" },
+  { label: "Shipping information", to: "/shipping" },
 ];
 
-const legalLinks: FooterLink[] = [
-  { label: "Privacy", to: "/privacy" },
-  { label: "Terms", to: "/terms" },
-];
+const legalLinks: FooterLink[] = [];
 
 const DEFAULT_DESCRIPTION =
-  "Discover products from around the world, or let us help you source what you need.";
+  "Shop products from global markets, choose your shipping method, and follow your order through delivery in Nigeria.";
 
 // ============================================================================
 // SOCIAL ICONS
