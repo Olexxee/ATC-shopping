@@ -14,7 +14,7 @@ const FEATURES = [
     icon: Sparkles,
     title: "We identify it",
     description:
-      "Our system checks the Keplex catalog first — if we already stock it, you're one tap away.",
+      "We check the ATC catalogue first — if the product is already listed, you can order it directly.",
   },
   {
     icon: Truck,
