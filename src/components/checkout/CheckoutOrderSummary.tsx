@@ -15,6 +15,7 @@ interface CheckoutOrderSummaryProps {
   flexPaySubtotal: number;
   flexPayItemCount: number;
   canContinueFlexPay: boolean;
+  shippingCost?: number | null;
 }
 
 const formatCurrency = (value: number | string) => {
@@ -35,6 +36,7 @@ export default function CheckoutOrderSummary({
   flexPaySubtotal,
   flexPayItemCount,
   canContinueFlexPay,
+  shippingCost = null,
 }: CheckoutOrderSummaryProps) {
   const isFlexPay = paymentMode === "FLEXPAY";
 
@@ -126,7 +128,7 @@ export default function CheckoutOrderSummary({
           </span>
 
           <span className="font-medium text-gray-900">
-            {formatCurrency(displaySubtotal)}
+            {formatCurrency(displaySubtotal + (!isFlexPay && shippingCost != null ? shippingCost : 0))}
           </span>
         </div>
 
@@ -134,7 +136,7 @@ export default function CheckoutOrderSummary({
           <span className="text-gray-500">Shipping</span>
 
           <span className="text-right text-gray-500">
-            {isFlexPay ? "Calculated after payment" : "Calculated at checkout"}
+            {isFlexPay ? "Calculated after payment" : shippingCost == null ? "Get a quote above" : formatCurrency(shippingCost)}
           </span>
         </div>
 
