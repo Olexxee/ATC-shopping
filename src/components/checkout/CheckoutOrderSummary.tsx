@@ -128,7 +128,7 @@ export default function CheckoutOrderSummary({
           </span>
 
           <span className="font-medium text-gray-900">
-            {formatCurrency(displaySubtotal + (!isFlexPay && shippingCost != null ? shippingCost : 0))}
+            {formatCurrency(displaySubtotal)}
           </span>
         </div>
 
@@ -157,7 +157,7 @@ export default function CheckoutOrderSummary({
         </span>
 
         <span className="text-xl font-bold text-gray-900">
-          {formatCurrency(displaySubtotal)}
+          {formatCurrency(displaySubtotal + (!isFlexPay && shippingCost != null ? shippingCost : 0))}
         </span>
       </div>
 
