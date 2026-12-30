@@ -77,7 +77,7 @@ export function ProductToolbar({
                "
             >
               <SlidersHorizontal size={16} strokeWidth={1.8} />
-              Filters
+              Price filter
             </button>
           )}
 
