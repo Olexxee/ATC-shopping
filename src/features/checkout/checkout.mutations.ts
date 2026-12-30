@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { createCustomerShippingQuote } from "./shipping-quote.api";
 
 import {
   createCheckoutOrder,
@@ -36,3 +37,8 @@ export const useInitializeFlexPayPayment = () => {
     }) => initializeFlexPayPayment(planId, payload),
   });
 };
+
+export const useCreateCustomerShippingQuote = () =>
+  useMutation({
+    mutationFn: (addressId: string) => createCustomerShippingQuote(addressId),
+  });
