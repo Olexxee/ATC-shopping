@@ -34,6 +34,7 @@ export function ProductPriceFilterPanel({
 
   return (
     <form
+      aria-label="Filter products by price"
       className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5"
       onSubmit={(event) => {
         event.preventDefault();
@@ -44,6 +45,7 @@ export function ProductPriceFilterPanel({
         });
       }}
     >
+      <h2 className="mb-3 text-sm font-semibold text-[var(--text-primary)]">Price range</h2>
       <div className="flex flex-wrap items-end gap-3">
         <label className="min-w-[140px] flex-1">
           <span className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
@@ -81,7 +83,7 @@ export function ProductPriceFilterPanel({
           <button
             type="submit"
             disabled={hasInvalidValue || hasInvalidRange}
-            className="h-10 rounded-lg bg-[var(--brand)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-strong)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-10 rounded-lg bg-[var(--brand)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-hover)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             Apply
           </button>
