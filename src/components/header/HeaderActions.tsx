@@ -1,4 +1,4 @@
-import { Search, ShoppingBag, User } from "lucide-react";
+import { ShoppingBag, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { Button } from "../ui/Button";
@@ -82,16 +82,6 @@ export function HeaderActions({
 
   return (
     <div className="flex items-center gap-1">
-      <Button
-        variant="ghost"
-        size="icon"
-        rounded="full"
-        aria-label="Search"
-        onClick={() => navigate("/search")}
-      >
-        <Search size={20} strokeWidth={1.8} />
-      </Button>
-
       <CartButton onClick={onCartClick} />
 
       <Button
