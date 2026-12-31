@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const navigation = [
   { label: "Shop", href: "/products" },
@@ -11,12 +11,21 @@ const navigation = [
 export function Navigation() {
   return (
     <nav aria-label="Main navigation">
-      <ul className="flex items-center gap-7">
+      <ul className="flex items-center gap-4 xl:gap-6">
         {navigation.map((item) => (
           <li key={item.href}>
-            <Link to={item.href} className="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand)]">
+            <NavLink
+              to={item.href}
+              className={({ isActive }) =>
+                `whitespace-nowrap border-b-2 py-6 text-sm font-medium transition-colors ${
+                  isActive
+                    ? "border-[var(--accent)] text-[var(--brand)]"
+                    : "border-transparent text-[var(--text-secondary)] hover:text-[var(--brand)]"
+                }`
+              }
+            >
               {item.label}
-            </Link>
+            </NavLink>
           </li>
         ))}
       </ul>

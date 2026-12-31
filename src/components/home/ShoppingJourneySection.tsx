@@ -35,7 +35,7 @@ const steps = [
 
 export function ShoppingJourneySection() {
   return (
-    <Section className="bg-[var(--surface)]">
+    <Section className="overflow-hidden bg-[var(--surface)]">
       <Container>
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--brand)]">
@@ -50,19 +50,19 @@ export function ShoppingJourneySection() {
           </p>
         </div>
 
-        <ol className="mt-9 grid gap-8 md:grid-cols-3 md:gap-6">
-          {steps.map((step, index) => {
+        <ol
+          aria-label="Your shopping journey"
+          className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+        >
+          {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <li key={step.number} className="relative">
-                {index > 0 && (
-                  <div
-                    aria-hidden="true"
-                    className="absolute -left-3 top-3 hidden h-px w-3 bg-[var(--border-strong)] md:block"
-                  />
-                )}
+              <li
+                key={step.number}
+                className="flex min-w-[82%] snap-start flex-col rounded-xl border border-[var(--border)] bg-white p-5 shadow-sm sm:min-w-[60%] md:min-w-0 md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+              >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-white text-[var(--brand)] shadow-sm">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand)]">
                     <Icon size={20} strokeWidth={1.8} />
                   </span>
                   <span className="text-xs font-semibold tracking-[0.16em] text-[var(--text-muted)]">
@@ -72,12 +72,12 @@ export function ShoppingJourneySection() {
                 <h3 className="mt-5 text-lg font-semibold text-[var(--text-primary)]">
                   {step.title}
                 </h3>
-                <p className="mt-2 max-w-sm text-sm leading-6 text-[var(--text-secondary)]">
+                <p className="mt-2 flex-1 text-sm leading-6 text-[var(--text-secondary)]">
                   {step.description}
                 </p>
                 <Link
                   to={step.href}
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand)] transition-colors hover:text-[var(--brand-hover)]"
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-[var(--brand)] transition-colors hover:text-[var(--brand-hover)]"
                 >
                   {step.linkLabel}
                   <ArrowRight size={15} />
@@ -86,6 +86,9 @@ export function ShoppingJourneySection() {
             );
           })}
         </ol>
+        <p className="mt-1 text-xs text-[var(--text-muted)] md:hidden">
+          Swipe to explore each step
+        </p>
       </Container>
     </Section>
   );
