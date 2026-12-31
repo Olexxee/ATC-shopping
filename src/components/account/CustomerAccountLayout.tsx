@@ -21,6 +21,8 @@ const accountLinks = [
 ];
 
 export default function CustomerAccountLayout() {
+  const location = useLocation();
+
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-[var(--surface)]">
       <div className="border-b border-[var(--border)] bg-white">
@@ -51,7 +53,7 @@ export default function CustomerAccountLayout() {
                       end={item.end}
                       className={({ isActive }) =>
                         `inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-3 text-sm font-semibold transition-colors ${
-                          isActive
+                          (isActive || (item.label === "Sourcing" && location.pathname.startsWith("/sourcing")))
                             ? "border-[var(--accent)] text-[var(--brand)]"
                             : "border-transparent text-[var(--text-secondary)] hover:text-[var(--brand)]"
                         }`
