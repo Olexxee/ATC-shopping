@@ -19,6 +19,7 @@ import PaymentCallbackPage from "./pages/payment/PaymentCallbackPage";
 
 import { HomePage } from "./pages/home/HomePage";
 import AccountPage from "./pages/account/AccountPage";
+import AccountSettingsPage from "./pages/account/AccountSettingsPage";
 
 import { ProductsPage } from "./pages/products/ProductsPage";
 import { ProductPage } from "./pages/products/ProductPage";
@@ -140,6 +141,7 @@ export function AppRoutes() {
 
       <Route element={<ProtectedRoute />}>
         <Route path="/account" element={<AccountPage />} />
+        <Route path="/account/settings" element={<AccountSettingsPage />} />
 
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/orders/:id" element={<OrderPage />} />
