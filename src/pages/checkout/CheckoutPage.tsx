@@ -680,6 +680,7 @@ const flexPaySubtotal = useMemo(() => {
               <PaymentMethodCard
                 paymentMode={paymentMode}
                 onChange={handlePaymentModeChange}
+                flexPayDisabled={!flexPayEligible}
               />
 
               {paymentMode === "FLEXPAY" && (
