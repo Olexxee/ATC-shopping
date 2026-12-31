@@ -64,7 +64,7 @@ export default function AccountPage() {
 
   const initials = user?.fullName
     ?.trim()
-    .split(/\\s+/)
+    .split(/\s+/)
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join("") || "AT";
