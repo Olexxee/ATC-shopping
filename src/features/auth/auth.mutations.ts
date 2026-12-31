@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { queryClient } from "../../lib/queryClient";
-import { login, logout, register, updateMe } from "./auth.api";
+import { changePassword, login, logout, register, updateMe } from "./auth.api";
 import { authKeys } from "./auth.keys";
 import { useAuthStore } from "./auth.store";
 
@@ -52,3 +52,4 @@ export function useUpdateMe() {
     },
   });
 }
+\nexport function useChangePassword() {\n  const reset = useAuthStore((state) => state.reset);\n\n  return useMutation({\n    mutationFn: changePassword,\n    onSuccess: () => {\n      reset();\n      queryClient.setQueryData(authKeys.me(), null);\n      queryClient.removeQueries({ queryKey: ["cart"] });\n      queryClient.removeQueries({ queryKey: ["wishlist"] });\n    },\n  });\n}\n
