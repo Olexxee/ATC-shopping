@@ -35,3 +35,4 @@ export interface ApiResponse<T> {
   message: string;
   data: T;
 }
+\nexport interface ChangePasswordPayload {\n  currentPassword: string;\n  newPassword: string;\n}\n
