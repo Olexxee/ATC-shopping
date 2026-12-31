@@ -156,6 +156,24 @@ export default function CheckoutPage() {
     (address) => address.id === selectedAddressId,
   );
 
+  // FlexPay is temporarily limited to carts whose every item is
+  // explicitly LOCAL for both shipping and fulfillment.
+  const flexPayEligible = Boolean(
+    cart &&
+    cart.items.length > 0 &&
+    cart.items.every((item) =>
+      item.variant?.shippingType === "LOCAL" &&
+      item.variant?.fulfillmentType === "LOCAL"
+    )
+  );
+
+  useEffect(() => {
+    if (!flexPayEligible && paymentMode === "FLEXPAY") {
+      setPaymentMode("FULL");
+      setShowFlexPayConfirmation(false);
+    }
+  }, [flexPayEligible, paymentMode]);
+
   useEffect(() => {
     setShippingQuote(null);
     setShippingSelections({});
@@ -281,6 +299,11 @@ const flexPaySubtotal = useMemo(() => {
 
   const handlePaymentModeChange = (mode: PaymentMode) => {
     setPaymentError("");
+    if (mode === "FLEXPAY" && !flexPayEligible) {
+      setPaymentMode("FULL");
+      setPaymentError("FlexPay is temporarily available for carts containing LOCAL shipping and fulfillment items only. Choose pay in full for AIR, SEA, import, preorder, or digital items.");
+      return;
+    }
     setPaymentMode(mode);
   };
 
@@ -343,6 +366,11 @@ const flexPaySubtotal = useMemo(() => {
     // ----------------------------------------------------------
     // FLEXPAY VALIDATION
     // ----------------------------------------------------------
+
+    if (!flexPayEligible) {
+      setPaymentError("FlexPay is temporarily available for carts containing LOCAL shipping and fulfillment items only. Choose pay in full for AIR, SEA, import, preorder, or digital items.");
+      return;
+    }
 
     if (selectedCartItemIds.length === 0) {
       setPaymentError(
@@ -652,6 +680,7 @@ const flexPaySubtotal = useMemo(() => {
               <PaymentMethodCard
                 paymentMode={paymentMode}
                 onChange={handlePaymentModeChange}
+                flexPayDisabled={!flexPayEligible}
               />
 
               {paymentMode === "FLEXPAY" && (
@@ -719,11 +748,13 @@ const flexPaySubtotal = useMemo(() => {
 interface PaymentMethodCardProps {
   paymentMode: PaymentMode;
   onChange: (mode: PaymentMode) => void;
+  flexPayDisabled: boolean;
 }
 
 function PaymentMethodCard({
   paymentMode,
   onChange,
+  flexPayDisabled,
 }: PaymentMethodCardProps) {
   return (
     <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
@@ -749,7 +780,11 @@ function PaymentMethodCard({
           selected={paymentMode === "FLEXPAY"}
           onClick={() => onChange("FLEXPAY")}
           title="Keplex FlexPay"
-          description="Split the product cost into scheduled payments. Shipping is calculated when the products are fully paid."
+          description={flexPayDisabled
+            ? "Unavailable for this cart. FlexPay currently supports LOCAL shipping and fulfillment items only."
+            : "Split the product cost into scheduled payments. Shipping is calculated when the products are fully paid."
+          }
+          disabled={flexPayDisabled}
         />
       </div>
     </section>
@@ -978,6 +1013,7 @@ interface PaymentMethodOptionProps {
   onClick: () => void;
   title: string;
   description: string;
+  disabled?: boolean;
 }
 
 function PaymentMethodOption({
@@ -985,15 +1021,20 @@ function PaymentMethodOption({
   onClick,
   title,
   description,
+  disabled = false,
 }: PaymentMethodOptionProps) {
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
+      aria-disabled={disabled}
       className={`w-full rounded-xl border p-4 text-left transition ${
-        selected
-          ? "border-gray-900 bg-gray-50 ring-1 ring-gray-900"
-          : "border-gray-200 bg-white hover:border-gray-400"
+        disabled
+          ? "cursor-not-allowed border-gray-200 bg-gray-50 opacity-60"
+          : selected
+            ? "border-gray-900 bg-gray-50 ring-1 ring-gray-900"
+            : "border-gray-200 bg-white hover:border-gray-400"
       }`}
     >
       <div className="flex items-start gap-3">
