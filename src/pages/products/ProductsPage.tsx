@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Header } from "../../components/header/Header";
 import { Footer } from "../../components/footer/Footer";
 import { ProductEmptyState } from "../../components/product/ProductEmptyState";
@@ -6,12 +6,14 @@ import { ProductGrid } from "../../components/product/ProductGrid";
 import { ProductGridSkeleton } from "../../components/product/ProductGridSkeleton";
 import { ProductInfiniteLoader } from "../../components/product/ProductInfiniteLoader";
 import { ProductListingHeader } from "../../components/product/ProductListingHeader";
+import { ProductPriceFilterPanel } from "../../components/product/ProductPriceFilterPanel";
 import { ProductToolbar } from "../../components/product/ProductToolbar";
 import { useInfiniteProducts } from "../../features/products/products.queries";
 import { useProductDiscovery } from "../../features/products/useProductDiscovery";
 
 export function ProductsPage() {
-  const { state, params, setSort } = useProductDiscovery();
+  const { state, params, setSort, updateParams, clearFilters } = useProductDiscovery();
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const productsQuery = useInfiniteProducts(params);
 
@@ -48,8 +50,9 @@ export function ProductsPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-white">
+    <>
       <Header />
+      <main className="min-h-screen bg-white">
       <div className="mx-auto w-full max-w-[1440px] px-6 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
         <ProductListingHeader
           title={pageTitle}
@@ -65,12 +68,25 @@ export function ProductsPage() {
             resultCount={totalCount}
             state={state}
             onSortChange={setSort}
-            onFiltersOpen={() => {
-              // Mobile filters will be wired here.
-            }}
+            onFiltersOpen={() => setFiltersOpen((open) => !open)}
+            onClearFilters={clearFilters}
             showFilterButton
           />
         </div>
+
+        {filtersOpen && (
+          <div className="mt-4">
+            <ProductPriceFilterPanel
+              minPrice={state.minPrice}
+              maxPrice={state.maxPrice}
+              onApply={({ minPrice, maxPrice }) => {
+                updateParams({ minPrice, maxPrice });
+                setFiltersOpen(false);
+              }}
+              onClear={() => updateParams({ minPrice: undefined, maxPrice: undefined })}
+            />
+          </div>
+        )}
 
         <div className="mt-10">
           {productsQuery.isLoading ? (
@@ -118,7 +134,8 @@ export function ProductsPage() {
           onLoadMore={() => productsQuery.fetchNextPage()}
         />
       </div>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

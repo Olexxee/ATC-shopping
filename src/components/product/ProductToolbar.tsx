@@ -23,7 +23,6 @@ export function ProductToolbar({
   showFilterButton = true,
 }: ProductToolbarProps) {
   const hasFilters =
-    Boolean(state.search) ||
     Boolean(state.categoryId) ||
     Boolean(state.brandId) ||
     Boolean(state.collectionId) ||
@@ -75,11 +74,10 @@ export function ProductToolbar({
                 focus-visible:ring-2
                 focus-visible:ring-[var(--brand)]
                 focus-visible:ring-offset-2
-                lg:hidden
-              "
+               "
             >
               <SlidersHorizontal size={16} strokeWidth={1.8} />
-              Filters
+              Price filter
             </button>
           )}
 
