@@ -3,7 +3,7 @@ import type {
   AuthResponse,
   LoginPayload,
   RegisterPayload,
-  UpdateMePayload,
+  UpdateMePayload,\n  ChangePasswordPayload,
   User,
 } from "../../features/auth/auth.types";
 
@@ -38,7 +38,7 @@ export const getMe = async (): Promise<User> => {
   return response.data.data;
 };
 
-export const updateMe = async (payload: UpdateMePayload): Promise<User> => {
+export const changePassword = async (payload: ChangePasswordPayload): Promise<void> => {\n  await api.post("/api/auth/change-password", payload);\n};\n\nexport const updateMe = async (payload: UpdateMePayload): Promise<User> => {
   const response = await api.patch("/api/auth/me", payload);
 
   return response.data.data;
