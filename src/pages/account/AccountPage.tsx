@@ -5,152 +5,155 @@ import {
   MapPin,
   Package,
   Search,
+  Settings2,
   WalletCards,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-
+import { Link, useNavigate } from "react-router-dom";
 import { Container } from "../../components/layout/Container";
-import { useAuthStore } from "../../features/auth/auth.store";
+import { useCurrentUser } from "../../features/auth/auth.queries";
+import { useLogout } from "../../features/auth/auth.mutations";
+
+const sections = [
+  {
+    icon: Package,
+    title: "Orders",
+    description: "Review purchases and follow order progress.",
+    href: "/orders",
+    detail: "Order history",
+  },
+  {
+    icon: Search,
+    title: "Sourcing requests",
+    description: "Follow products you have asked us to find.",
+    href: "/account/sourcing",
+    detail: "Your requests",
+  },
+  {
+    icon: WalletCards,
+    title: "FlexPay",
+    description: "Review installment plans and outstanding payments.",
+    href: "/account/installments",
+    detail: "Payment plans",
+  },
+  {
+    icon: Heart,
+    title: "Wishlist",
+    description: "Return to products you have saved.",
+    href: "/wishlist",
+    detail: "Saved products",
+  },
+  {
+    icon: MapPin,
+    title: "Addresses",
+    description: "Manage your saved delivery destinations.",
+    href: "/addresses",
+    detail: "Delivery details",
+  },
+];
 
 export default function AccountPage() {
   const navigate = useNavigate();
-  const resetAuth = useAuthStore((state) => state.reset);
+  const { data: user, isLoading, isError } = useCurrentUser();
+  const logout = useLogout();
 
   const handleLogout = () => {
-    resetAuth();
-    navigate("/auth/login", { replace: true });
+    logout.mutate(undefined, {
+      onSuccess: () => navigate("/auth/login", { replace: true }),
+    });
   };
 
+  const initials = user?.fullName
+    ?.trim()
+    .split(/\\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("") || "AT";
+
   return (
-    <main className="min-h-[calc(100vh-4rem)] bg-neutral-50">
+    <main className="min-h-[calc(100vh-4rem)] bg-[var(--surface)]">
       <Container>
-        <div className="py-10 sm:py-12">
-          {/* Header */}
-          <div className="mb-10">
-            <p className="text-sm font-medium text-neutral-500">
-              My Account
-            </p>
-
-            <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h1 className="text-3xl font-semibold tracking-tight text-neutral-950">
-                  Account
+        <div className="py-8 sm:py-12">
+          <div className="flex flex-col gap-5 border-b border-[var(--border)] pb-7 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand)] text-lg font-semibold text-white">
+                {isLoading ? "…" : initials}
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                  Customer account
+                </p>
+                <h1 className="mt-1 truncate text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                  {isLoading ? "Loading your account" : user?.fullName || "Your account"}
                 </h1>
-
-                <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-500">
-                  Manage your orders, saved products, sourcing requests, and
-                  delivery information.
+                <p className="mt-1 truncate text-sm text-[var(--text-secondary)]">
+                  {isError ? "We couldn't load your profile details." : user?.email || "Your shopping activity, in one place."}
                 </p>
               </div>
             </div>
+            <Link
+              to="/account/settings"
+              className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg border border-[var(--border)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand)] hover:text-[var(--brand)] sm:self-auto"
+            >
+              <Settings2 size={17} />
+              Account settings
+            </Link>
           </div>
 
-          {/* Account options */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <AccountCard
-              icon={<Package size={21} />}
-              title="Orders"
-              description="View your orders and track their status."
-              onClick={() => navigate("/orders")}
-            />
+          <div className="mt-8">
+            <div className="mb-4">
+              <h2 className="text-lg font-semibold text-[var(--text-primary)]">Your account</h2>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                Choose an area to manage. Your order and payment information stays tied to this account.
+              </p>
+            </div>
 
-            <AccountCard
-              icon={<Search size={21} />}
-              title="Sourcing Requests"
-              description="Track products you've asked Keplex to find for you."
-              onClick={() => navigate("/account/sourcing")}
-            />
-
-            <AccountCard
-              icon={<WalletCards size={21} />}
-              title="FlexPay"
-              description="Manage your installment plans and make payments."
-              onClick={() => navigate("/account/installments")}
-            />
-
-            <AccountCard
-              icon={<Heart size={21} />}
-              title="Wishlist"
-              description="View the products you've saved."
-              onClick={() => navigate("/wishlist")}
-            />
-
-            <AccountCard
-              icon={<MapPin size={21} />}
-              title="Addresses"
-              description="Manage your saved delivery addresses."
-              onClick={() => navigate("/addresses")}
-            />
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {sections.map((section) => {
+                const Icon = section.icon;
+                return (
+                  <Link
+                    key={section.href}
+                    to={section.href}
+                    className="group flex min-h-40 flex-col rounded-xl border border-[var(--border)] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand)]">
+                        <Icon size={19} strokeWidth={1.8} />
+                      </span>
+                      <ArrowRight size={17} className="mt-1 text-[var(--text-muted)] transition group-hover:translate-x-1 group-hover:text-[var(--brand)]" />
+                    </div>
+                    <div className="mt-5">
+                      <h3 className="font-semibold text-[var(--text-primary)]">{section.title}</h3>
+                      <p className="mt-1 text-sm leading-5 text-[var(--text-secondary)]">{section.description}</p>
+                    </div>
+                    <span className="mt-auto pt-4 text-xs font-semibold text-[var(--brand)]">{section.detail}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Sign out */}
-          <div className="mt-10 border-t border-neutral-200 pt-6">
+          <div className="mt-8 flex flex-col gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-[var(--text-secondary)]">
+              Need to update your personal details? Visit account settings.
+            </p>
             <button
               type="button"
               onClick={handleLogout}
-              className="group inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-950"
+              disabled={logout.isPending}
+              className="inline-flex min-h-10 items-center gap-2 self-start rounded-lg px-2 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:text-red-700 disabled:cursor-wait disabled:opacity-60"
             >
-              <LogOut
-                size={17}
-                className="transition-transform group-hover:-translate-x-0.5"
-              />
-
-              <span>Sign out</span>
+              <LogOut size={16} />
+              {logout.isPending ? "Signing out…" : "Sign out"}
             </button>
           </div>
+          {logout.isError && (
+            <p role="alert" className="mt-2 text-sm text-red-700">
+              We couldn't sign you out. Please try again.
+            </p>
+          )}
         </div>
       </Container>
     </main>
-  );
-}
-
-interface AccountCardProps {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-  onClick: () => void;
-}
-
-function AccountCard({
-  icon,
-  title,
-  description,
-  onClick,
-}: AccountCardProps) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white p-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-neutral-950 focus:ring-offset-2"
-    >
-      {/* Icon */}
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700 transition-colors duration-200 group-hover:bg-neutral-950 group-hover:text-white">
-        {icon}
-      </div>
-
-      {/* Content */}
-      <div className="mt-5 pr-8">
-        <h2 className="text-base font-semibold text-neutral-950">
-          {title}
-        </h2>
-
-        <p className="mt-1.5 text-sm leading-6 text-neutral-500">
-          {description}
-        </p>
-      </div>
-
-      {/* Arrow */}
-      <div className="absolute right-5 top-6 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-400 transition-all duration-200 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white">
-        <ArrowRight
-          size={15}
-          className="transition-transform duration-200 group-hover:translate-x-0.5"
-        />
-      </div>
-
-      {/* Bottom action */}
-      <div className="mt-5 text-sm font-medium text-neutral-700">
-        View details
-      </div>
-    </button>
   );
 }
