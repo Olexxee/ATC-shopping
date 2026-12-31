@@ -20,6 +20,7 @@ import PaymentCallbackPage from "./pages/payment/PaymentCallbackPage";
 import { HomePage } from "./pages/home/HomePage";
 import AccountPage from "./pages/account/AccountPage";
 import AccountSettingsPage from "./pages/account/AccountSettingsPage";
+import CustomerAccountLayout from "./components/account/CustomerAccountLayout";
 
 import { ProductsPage } from "./pages/products/ProductsPage";
 import { ProductPage } from "./pages/products/ProductPage";
@@ -140,33 +141,28 @@ export function AppRoutes() {
        * ========================================================== */}
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/account" element={<AccountPage />} />
-        <Route path="/account/settings" element={<AccountSettingsPage />} />
+        <Route element={<CustomerAccountLayout />}>
+          <Route path="/account" element={<AccountPage />} />
+          <Route path="/account/settings" element={<AccountSettingsPage />} />
 
-        <Route path="/orders" element={<OrdersPage />} />
-        <Route path="/orders/:id" element={<OrderPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/orders/:id" element={<OrderPage />} />
+          <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/addresses" element={<AddressesPage />} />
+
+          <Route path="/account/installments" element={<InstallmentsPage />} />
+          <Route
+            path="/account/installments/:planId"
+            element={<InstallmentDetailPage />}
+          />
+
+          <Route path="/sourcing" element={<SourcingPage />} />
+          <Route path="/sourcing/:id" element={<SourcingDetailPage />} />
+          <Route path="/account/sourcing" element={<SourcingAccountPage />} />
+        </Route>
 
         <Route path="/cart" element={<CartPage />} />
-        <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
-        <Route path="/addresses" element={<AddressesPage />} />
-
-        <Route path="/account/installments" element={<InstallmentsPage />} />
-        <Route
-          path="/account/installments/:planId"
-          element={<InstallmentDetailPage />}
-        />
-
-        {/* ------------------------------------------------------------
-         * Sourcing (customer)
-         *
-         * `POST /api/sourcing` requires auth, so the form itself is
-         * gated. Detail + history naturally sit behind the same guard.
-         * ---------------------------------------------------------- */}
-
-        <Route path="/sourcing" element={<SourcingPage />} />
-        <Route path="/sourcing/:id" element={<SourcingDetailPage />} />
-        <Route path="/account/sourcing" element={<SourcingAccountPage />} />
       </Route>
 
       {/* ============================================================
