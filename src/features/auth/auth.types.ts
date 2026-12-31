@@ -26,6 +26,11 @@ export interface UpdateMePayload {
   phone?: string | null;
 }
 
+export interface ChangePasswordPayload {
+  currentPassword: string;
+  newPassword: string;
+}
+
 export interface AuthResponse {
   user: User;
 }
@@ -35,9 +40,3 @@ export interface ApiResponse<T> {
   message: string;
   data: T;
 }
-
-export interface ChangePasswordPayload {
-  currentPassword: string;
-  newPassword: string;
-}
-\nexport interface ChangePasswordPayload {\n  currentPassword: string;\n  newPassword: string;\n}\n
